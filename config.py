@@ -52,7 +52,7 @@ def get_config():
             ),
             # diffusion betas, see diffusion_categorical.get_diffusion_betas
             diffusion_betas=config_dict(
-                type='linear',
+                type='jsd',
                 # start, stop only relevant for linear, power, jsdtrunc schedules.
                 start=1e-4,  # 1e-4 gauss, 0.02 uniform
                 stop=0.02,  # 0.02, gauss, 1. uniform
@@ -61,7 +61,7 @@ def get_config():
             # Settings used in diffusion_categorical.py
             model_prediction='x_start',  # 'x_start','xprev'
             # 'gaussian','uniform','absorbing'
-            transition_mat_type='gaussian',
+            transition_mat_type='absorbing',
             transition_bands=None,
             loss_type='hybrid',  # kl,cross_entropy_x_start, hybrid
             hybrid_coeff=0.001,  # only used for hybrid loss type.
